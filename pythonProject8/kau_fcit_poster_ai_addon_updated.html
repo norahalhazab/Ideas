@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Community App – KAU FCIT (Poster)</title>
+  <style>
+    :root{
+      --kau-green:#006C35;   /* primary */
+      --tech-blue:#0EA5E9;   /* accent */
+      --mid-green:#1E8A54;
+      --ink:#0f172a;         /* text */
+      --muted:#475569;       /* secondary text */
+      --bg:#f6f9f7;          /* page bg */
+      --card:#ffffff;        /* cards */
+      --border:#e2e8f0;      /* lines */
+      --gold:#E0B422;        /* highlight */
+    }
+
+    /* Print: keep margins for A3; Screen: go truly edge-to-edge */
+    @page { size: A3 portrait; margin: 18mm; }
+    @media print {
+      body { background: #006c35 !important; }
+      .page { box-shadow: none !important; }
+      .print-note { display:none !important; }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+      color:var(--ink); background:var(--bg);
+    }
+
+    /* EDGE-TO-EDGE WRAPPER */
+    .page{
+      width:100%;
+      min-height:100vh;
+      margin:0;
+      background: var(--card);
+      border:none;
+      border-radius:0;
+      overflow:clip;
+      box-shadow:none;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .hero{
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(14,165,233,.25), transparent),
+        radial-gradient(1200px 500px at 110% 10%, rgba(0,108,53,.25), transparent),
+        linear-gradient(90deg, var(--kau-green), #078e49);
+      color:#fff; padding: 28px 32px; position: relative;
+    }
+    .hero .top{display:flex; gap:24px; align-items:center; justify-content:space-between;}
+    .title{font-weight:800; line-height:1.1; letter-spacing:.2px; font-size: clamp(28px, 5vw, 44px);}
+    .subtitle{opacity:.92; font-size: clamp(14px, 2.2vw, 18px)}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+    .badge{background: rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.32); padding:6px 10px; border-radius:999px; font-size:12px;}
+    .meta{display:flex; gap:18px; flex-wrap:wrap; margin-top:10px; font-size:14px; opacity:.95}
+
+    /* CONTENT GRID spans full width with comfortable gutters */
+    .grid{
+      display:grid; gap:18px;
+      padding:24px clamp(16px, 3.5vw, 40px);
+      grid-template-columns: 1.2fr 1fr;   /* two columns */
+    }
+    .section{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:12px; padding:18px
+    }
+    .full{ grid-column: 1 / -1; }         /* helper for full-width rows */
+
+    .section h2{font-size: 20px; margin: 0 0 10px; display:flex; align-items:center; gap:10px}
+    .section h3{font-size: 16px; margin: 14px 0 8px}
+    .kicker{font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:.12em; color:var(--mid-green)}
+    .muted{color:var(--muted)}
+    .list{margin:8px 0 0 0; padding-left: 18px}
+    .list li{margin:6px 0}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#fafafa; font-size:12px; margin:4px 6px 0 0}
+
+    .cards{display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px}
+    .card{border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#fff}
+    .card h4{margin: 0 0 6px; font-size:15px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    .timeline{display:grid; gap:10px; border-left:3px solid var(--kau-green); padding-left:14px}
+    .tick{position:relative}
+    .tick::before{content:""; position:absolute; left:-18px; top:7px; width:9px; height:9px; background:var(--tech-blue); border-radius:999px; box-shadow:0 0 0 3px rgba(14,165,233,.18)}
+
+    .metrics{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+    .metric{border:1px dashed var(--border); border-radius:12px; padding:14px; text-align:center; background:linear-gradient(180deg,#fff, #fafcff)}
+    .metric b{display:block; font-size:22px; color:var(--kau-green)}
+    .metric span{font-size:12px; color:var(--muted)}
+
+    .footer{
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+      padding:12px clamp(16px, 3.5vw, 40px);
+      border-top:1px solid var(--border); background:#fbfbfb
+    }
+    .print-note{font-size:12px; color:var(--muted)}
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .metrics{grid-template-columns:1fr 1fr}
+      .full{ grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+    <header class="hero">
+      <div class="top">
+        <div>
+          <div class="kicker">Graduation Project – Faculty of Computing & IT (KAU)</div>
+          <h1 class="title">Smart Community App for KAU FCIT</h1>
+          <div class="subtitle">Connecting students with <b>events</b>, <b>clubs</b>, <b>competitions</b> & <b>peers</b> — powered by practical AI.</div>
+          <div class="badges">
+            <span class="badge">Mobile-first</span>
+            <span class="badge">KAU SSO</span>
+            <span class="badge">Smart Scheduling</span>
+            <span class="badge">Club/Competition Recommender</span>
+          </div>
+        </div>
+        <div class="meta">
+          <div>👩‍🎓 <b>Student(s):</b> Your Name(s)</div>
+          <div>👨‍🏫 <b>Supervisor:</b> Prof. Name</div>
+          <div>📍 Jeddah · KSA</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- Row 1: left + right -->
+      <div class="section">
+        <h2>❓ Problem & 🎯 Objectives</h2>
+        <h3>Current Gaps</h3>
+        <ul class="list">
+          <li><b>Low visibility</b> of tech events (workshops, hackathons, seminars).</li>
+          <li><b>Weak club coordination</b> (promotion, recruitment, management).</li>
+          <li><b>Hard to network</b> (find study buddies, project teammates).</li>
+        </ul>
+        <h3>Objectives</h3>
+        <ul class="list">
+          <li>Centralize <b>event discovery</b> & participation for FCIT.</li>
+          <li>Enable <b>club management</b> & visibility.</li>
+          <li>Support <b>peer connections</b> & collaboration.</li>
+          <li>Spotlight <b>special days</b> (TechHub, competitions).</li>
+        </ul>
+
+        <h3>Expected Impact</h3>
+        <div class="metrics">
+          <div class="metric"><b>↑ Attendance</b><span>More event RSVPs & check-ins</span></div>
+          <div class="metric"><b>↑ Club Growth</b><span>Members & activity per club</span></div>
+          <div class="metric"><b>↑ Networking</b><span>Matches, study groups formed</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>📱 Proposed Solution – Feature Pillars</h2>
+        <div class="cards">
+          <div class="card">
+            <h4>1) Events Hub 📅</h4>
+            <p>Smart calendar, filters, RSVPs, reminders; curated for computing.</p>
+          </div>
+          <div class="card">
+            <h4>2) Club Hub 🏷️</h4>
+            <p>Club pages, membership, announcements, tools for officers.</p>
+          </div>
+          <div class="card">
+            <h4>3) Peer Networking 🤝</h4>
+            <p>Profiles (skills/interests), matching for study groups & projects.</p>
+          </div>
+          <div class="card">
+            <h4>4) Special Events 🎪</h4>
+            <p>TechHub & competitions: schedules, live updates, registrations.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:14px">Implementation Snapshot</h3>
+        <div>
+          <span class="pill">Flutter / React Native</span>
+          <span class="pill">Firebase / SQL</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">KAU SSO</span>
+          <span class="pill">Analytics</span>
+        </div>
+      </div>
+
+      <!-- Row 2: AI Add-on (left) + Use Cases (right) -->
+      <div class="section">
+        <h2>🧠 AI Add-on</h2>
+        <p><b>AI Recommendation</b> – a single module that combines both features:</p>
+        <ul>
+          <li><b>Smart Event Scheduling</b> – Optimization engine recommends conflict-free, high-attendance time slots for workshops/club meetings.</li>
+          <li><b>Club & Competition Suggestions</b> – Collaborative/graph filtering suggests relevant clubs and competition groups based on a student’s activity and peers.</li>
+        </ul>
+        <p><i>Modular:</i> Can be enabled after MVP; integrates seamlessly with Events & Clubs.</p>
+      </div>
+
+      <div class="section">
+        <h2>🧩 Use Cases & Scenarios</h2>
+        <ul class="list">
+          <li><b>Sara (3rd-year CS)</b> – Opens the app → sees an AI-recommended workshop on Computer Vision → RSVPs → attends with classmates; later joins the AI Club from the event page.</li>
+          <li><b>Omar (1st-year IT)</b> – Searches clubs → follows Programming Club → posts “looking for study group for Algorithms.” The app suggests peers with matching schedules → group forms and meets weekly.</li>
+          <li><b>Lina (Club Officer)</b> – Creates a “Flutter Bootcamp” event → Smart Event Scheduling recommends a slot with no major conflicts → publishes and notifies followers instantly.</li>
+        </ul>
+      </div>
+
+      <!-- Row 3: full-width Differentiation -->
+      <div class="section full">
+        <h2>🆚 Differentiation</h2>
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="text-align:left; border-bottom:1px solid #e5e7eb; padding:8px;">Platform</th>
+              <th style="text-align:left; border-bottom:1px solid #e5e7eb; padding:8px;">Focus</th>
+              <th style="text-align:left; border-bottom:1px solid #e5e7eb; padding:8px;">What Ours Adds</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;"><b>MyKAU</b> (KAU)</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Academic services (grades, schedules)</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Dept-level community: events + clubs + peers; AI Add-on</td>
+            </tr>
+            <tr>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;"><b>KAUST Events</b></td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Campus event discovery</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Adds club management + peer networking; dept-specific</td>
+            </tr>
+            <tr>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;"><b>Pavvilion</b> (Cornell)</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Campus social + events feed</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Academic/tech focus; AI scheduling + club/competition recs</td>
+            </tr>
+            <tr>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;"><b>C!ub</b> (Syracuse/Tufts)</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Club discovery & announcements</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Peer networking + events hub + AI Add-on</td>
+            </tr>
+            <tr>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;"><b>CardinalEngage</b> (Stanford)</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">All-in-one engagement (events, orgs)</td>
+              <td style="padding:8px; border-bottom:1px solid #f1f5f9;">Faculty-focused depth; tailored to FCIT + AI personalization</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div><b>Conclusion:</b> From classroom-only → a connected, AI-assisted <i>tech community</i> at KAU FCIT.</div>
+      <div class="print-note">Tip: Press <b>Ctrl/Cmd + P</b> to print/export as PDF (A3 portrait).</div>
+    </div>
+  </main>
+</body>
+</html>

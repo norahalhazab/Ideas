@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#0b1d3a; --blue:#48769a; --teal:#77c8b5; --mint:#dff5ee; --gold:#ffd166; --paper:#0c1523;
+      --ink:#eaf2fd; --muted:#b8c7db; --line: rgba(173, 197, 214, .22);
+      --radius:20px; --shadow:0 24px 80px rgba(5,12,24,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink);
+      font-family: Inter, Almarai, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 700px at -10% -10%, rgba(72,118,154,.28) 0%, transparent 55%),
+        radial-gradient(900px 600px at 110% -10%, rgba(119,200,181,.26) 0%, transparent 60%),
+        radial-gradient(1000px 620px at 50% 120%, rgba(11,29,58,.35) 0%, transparent 65%),
+        linear-gradient(180deg, #0a1528, #0b2740 55%, #0a1e2f);
+      background-attachment: fixed;
+      overflow-x:hidden;
+    }
+
+    .orb{position:fixed; inset:auto; border-radius:999px; filter:blur(24px); opacity:.35; pointer-events:none; mix-blend:screen}
+    .o1{width:420px; height:420px; left:-120px; top:-120px; background:radial-gradient(circle, #79cde1, transparent 60%); animation:float1 16s ease-in-out infinite}
+    .o2{width:520px; height:520px; right:-180px; top:-80px; background:radial-gradient(circle, #64e4c9, transparent 60%); animation:float2 18s ease-in-out infinite}
+    .o3{width:480px; height:480px; left:10%; bottom:-160px; background:radial-gradient(circle, #2f7aa8, transparent 60%); animation:float3 20s ease-in-out infinite}
+    @keyframes float1{50%{transform:translate(30px,40px)}}
+    @keyframes float2{50%{transform:translate(-40px,30px)}}
+    @keyframes float3{50%{transform:translate(0,-30px)}}
+
+    .nav{
+      position:sticky; top:12px; z-index:3; max-width:1080px; margin:0 auto; padding:0 22px;
+    }
+    .nav-inner{backdrop-filter: blur(10px); background:linear-gradient(180deg, rgba(12,25,40,.65), rgba(12,25,40,.35));
+      border:1px solid var(--line); border-radius:16px; padding:8px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow)}
+    .nav-inner .title-mini{font-weight:900; letter-spacing:.4px}
+    .spacer{flex:1}
+
+    header{
+      position:relative; z-index:2; max-width:1080px; margin:48px auto 12px; padding:0 22px;
+      display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    }
+    .badge{display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px;
+      background:rgba(168,218,220,.12); border:1px solid var(--line); color:#e5f6ff; font-weight:800; font-size:12px}
+    .title{display:flex; flex-direction:column}
+    h1{margin:0; font-size:clamp(28px,4.5vw,44px); letter-spacing:.2px}
+    .sub{color:var(--muted); margin-top:6px; font-weight:600}
+
+    .wrap{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:22px}
+
+    .grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px}
+    @media (max-width:780px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      position:relative; overflow:hidden; border-radius:24px; padding:18px; min-height:180px;
+      border:1px solid var(--line); background:linear-gradient(165deg, rgba(72,118,154,.28), rgba(13,33,56,.78));
+      box-shadow:var(--shadow); transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+      isolation:isolate;
+    }
+    .card::after{content:""; position:absolute; inset:-2px; border-radius:26px; padding:2px; background:
+      linear-gradient(135deg, rgba(121,205,225,.85), rgba(255,209,102,.85), rgba(119,200,181,.85));
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity:.18; pointer-events:none}
+    .card:hover{ transform:translateY(-6px); box-shadow:0 30px 90px rgba(6,16,28,.6); border-color:rgba(255,209,102,.45) }
+
+    .card-h{display:flex; align-items:center; justify-content:space-between; gap:8px}
+    .info{display:flex; align-items:center; gap:12px}
+    .logo{width:54px; height:54px; border-radius:16px; display:grid; place-items:center; color:#0b2230; font-size:26px;
+      background:conic-gradient(from 220deg, #dff5ee, #9ed0f0, #ffd166); box-shadow:inset 0 0 0 1px #ffffffaa}
+    .hgroup b{display:block; font-size:18px}
+    .hgroup span{display:block; color:#dbe9f7; font-size:12px; font-weight:700}
+
+    .actions{display:flex; align-items:center; gap:10px}
+    .btn{appearance:none; border:1px solid var(--line); background:linear-gradient(90deg,#a8dadc,#79cde1); color:#0b2230;
+      border-radius:12px; padding:10px 14px; font-weight:900; cursor:pointer}
+    .btn.ghost{background:rgba(168,218,220,.10); color:#eaf6ff}
+    .btn:hover{filter:saturate(1.1)}
+
+    .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .chip{padding:6px 10px; border-radius:999px; background:rgba(241,250,238,.12); border:1px solid var(--line); color:#e9fbff; font-weight:800; font-size:12px}
+
+    footer{max-width:1080px; margin:12px auto 32px; padding:0 22px; color:#cfe5ff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+    .kbd{font-family:ui-monospace, Menlo, Consolas, monospace; background:#0e2436; border:1px solid var(--line); padding:4px 8px; border-radius:8px; color:#eaf6ff}
+
+    a.card-link{position:absolute; inset:0; z-index:0}
+    .rtl{direction:rtl}
+  </style>
+</head>
+<body>
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="orb o3" aria-hidden="true"></div>
+
+  <div class="nav">
+    <div class="nav-inner">
+      <span class="title-mini">🌟 Senior Project Hub</span>
+      <span class="badge">5 Projects</span>
+      <div class="spacer"></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="title">
+      <h1>Choose a Project</h1>
+      <div class="sub">Open any card to view the full pitch page.</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid" id="projects">
+      <!-- Card 1 -->
+      <article class="card" data-key="1">
+        <a class="card-link" href="kau_fcit_poster_ai_addon_updated.html" aria-label="Open Smart Community App"></a>
+        <div class="card-h">
+          <div class="info">
+            <div class="logo" aria-hidden="true">📱</div>
+            <div class="hgroup">
+              <b>Smart Community App</b>
+              <span>KAU FCIT • Events • Clubs • AI Add-on</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="location.href='kau_fcit_poster_ai_addon_updated.html'">Open</button>
+            <button class="btn ghost" onclick="scrollToTop()">Top</button>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="chip">Mobile-first</span>
+          <span class="chip">KAU SSO</span>
+          <span class="chip">Recommender</span>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-key="2">
+        <a class="card-link" href="PackMate_AI_Coolors_3col.html" aria-label="Open PackMate AI"></a>
+        <div class="card-h">
+          <div class="info">
+            <div class="logo" aria-hidden="true">🧳</div>
+            <div class="hgroup">
+              <b>PackMate AI</b>
+              <span>Smart Packing • Rules • Weather • CV</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="location.href='PackMate_AI_Coolors_3col.html'">Open</button>
+            <button class="btn ghost" onclick="scrollToTop()">Top</button>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="chip">Policy Engine</span>
+          <span class="chip">Optimizer</span>
+          <span class="chip">Vision Check</span>
+        </div>
+      </article>
+
+      <!-- Card 3 (Arabic RTL title) -->
+      <article class="card" data-key="3">
+        <a class="card-link" href="poster_براعم_baraaem.html" aria-label="فتح مشروع براعم"></a>
+        <div class="card-h">
+          <div class="info">
+            <div class="logo" aria-hidden="true">🌱</div>
+            <div class="hgroup rtl">
+              <b>براعم (Baraaem)</b>
+              <span>تخطيط مدارس وأنشطة وفق نمط ذكاء الطفل</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="location.href='poster_براعم_baraaem.html'">Open</button>
+            <button class="btn ghost" onclick="scrollToTop()">Top</button>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="chip">KSA Data</span>
+          <span class="chip">Budget Aware</span>
+          <span class="chip">Parents UX</span>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card" data-key="4">
+        <a class="card-link" href="RelocateAI_Poster_Saudi.html" aria-label="Open RelocateAI"></a>
+        <div class="card-h">
+          <div class="info">
+            <div class="logo" aria-hidden="true">📦</div>
+            <div class="hgroup">
+              <b>RelocateAI</b>
+              <span>Predict • Personalize • Optimize</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="location.href='RelocateAI_Poster_Saudi.html'">Open</button>
+            <button class="btn ghost" onclick="scrollToTop()">Top</button>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="chip">Forecasting</span>
+          <span class="chip">Scenario Compare</span>
+          <span class="chip">Vendor Mix</span>
+        </div>
+      </article>
+
+      <!-- Card 5 (WoundWatch) -->
+      <article class="card" data-key="5">
+        <a class="card-link" href="WoundWatch.html" aria-label="Open WoundWatch"></a>
+        <div class="card-h">
+          <div class="info">
+            <div class="logo" aria-hidden="true">🩹</div>
+            <div class="hgroup">
+              <b>WoundWatch</b>
+              <span>Segment • Predict • Alert</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="location.href='WoundWatch.html'">Open</button>
+            <button class="btn ghost" onclick="scrollToTop()">Top</button>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="chip">Vision Segmentation</span>
+          <span class="chip">Healing ETA</span>
+          <span class="chip">Infection Early-Warning</span>
+          <span class="chip">Clinician-adjacent</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Keyboard shortcuts (1–5)
+    const links = [
+      'kau_fcit_poster_ai_addon_updated.html',
+      'PackMate_AI_Coolors_3col.html',
+      'poster_براعم_baraaem.html',
+      'RelocateAI_Poster_Saudi.html',
+      'WoundWatch.html'
+    ];
+    document.addEventListener('keydown', (e)=>{
+      const n = parseInt(e.key,10);
+      if(!isNaN(n) && n>=1 && n<=links.length){
+        window.location.href = links[n-1];
+      }
+    });
+
+    // Smooth scroll helper
+    function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+    window.scrollToTop = scrollToTop;
+
+    // Focus ring on cards via keyboard navigation
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((c,i)=>{
+      c.tabIndex = 0;
+      c.addEventListener('focus', ()=> c.style.outline = '2px solid #ffd166');
+      c.addEventListener('blur',  ()=> c.style.outline = 'none');
+      c.addEventListener('keyup', (e)=>{ if(e.key==='Enter' && links[i]){ window.location.href = links[i]; } });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>براعم | ملخص الفكرة (Poster)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14;           /* خلفية داكنة أنيقة */
+      --card:#0f1621;         /* بطاقات أغمق */
+      --muted:#9fb0c3;        /* نص ثانوي */
+      --text:#eaf2fd;         /* نص أساسي */
+      --brand:#2dd4bf;        /* فيروزي-أخضر (نمو) */
+      --brand-2:#8b5cf6;      /* بنفسجي لطَفَرة لونية */
+      --ok:#10b981;           /* أخضر نجاح */
+      --warn:#f59e0b;         /* أصفر تنبيه */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 800px at 85% -10%, #16304640, transparent),
+               radial-gradient(800px 600px at -10% 110%, #1b2b3d40, transparent),
+               var(--bg);
+      color:var(--text);
+      font-family:"Cairo","Tajawal",system-ui,ui-sans-serif; line-height:1.7;
+    }
+    .container{max-width:1100px; margin:40px auto; padding:0 20px}
+    header{
+      position:relative; overflow:hidden; border-radius:24px; padding:36px 28px;
+      background:linear-gradient(135deg, #0d1b26 0%, #0f1621 35%, #1a2333 100%);
+      box-shadow:0 10px 30px #0008, inset 0 0 0 1px #ffffff10;
+    }
+    .logo{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+    .mark{display:grid; place-items:center; width:58px; height:58px; border-radius:16px;
+      background:conic-gradient(from 200deg, var(--brand), var(--brand-2));
+      filter:saturate(1.2) brightness(1.05); box-shadow:0 6px 18px #0007}
+    .mark span{font-size:30px; font-weight:900; color:#031412}
+    h1{
+      font-size:40px; margin:6px 0 4px; font-weight:800; letter-spacing:0.4px;
+      background:linear-gradient(90deg, var(--text), #dff9f3 35%, #c8b8ff 80%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .tagline{color:var(--muted); font-weight:600}
+    .grid{display:grid; gap:16px; grid-template-columns:repeat(12,1fr); margin-top:22px}
+    .card{grid-column:span 12; background:var(--card); padding:18px 18px; border-radius:18px;
+      box-shadow:0 6px 18px #0006, inset 0 0 0 1px #ffffff0f}
+    @media (min-width:900px){
+      .span-6{grid-column:span 6}
+      .span-4{grid-column:span 4}
+      .span-8{grid-column:span 8}
+      .span-3{grid-column:span 3}
+    }
+    h2{margin:0 0 10px; font-size:22px; font-weight:800}
+    .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px;
+      background:#0b2930; color:#a9f0e7; font-size:13px; font-weight:700; letter-spacing:0.3px}
+    ul{margin:10px 0 0 0; padding:0 20px}
+    li{margin:6px 0}
+    .kpi{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px}
+    .kpi .b{
+      background:#0d2230; border:1px solid #ffffff12; padding:10px 12px; border-radius:12px;
+      min-width:160px
+    }
+    .b strong{display:block; font-size:18px}
+    .badge{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.2px}
+    .ok{background:#06271b; color:#88f3c0}
+    .warn{background:#2a2206; color:#ffd482}
+    .muted{color:var(--muted)}
+    .two-col{columns:2; column-gap:28px}
+    @media (max-width:820px){.two-col{columns:1}}
+    .footer{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:18px}
+    .cta{display:flex; gap:8px}
+    .btn{cursor:pointer; border:none; border-radius:12px; padding:10px 14px; font-weight:800}
+    .btn-primary{background:linear-gradient(90deg, var(--brand), var(--brand-2)); color:#052220}
+    .btn-ghost{background:#0b1a22; color:#cfeaf7; border:1px solid #ffffff12}
+    .list-tight li{margin:4px 0}
+    .small{font-size:13px}
+    .mono{font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:12px}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark" aria-hidden="true"><span>🌱</span></div>
+        <div>
+          <div class="pill">مشروع تخرج • تخطيط تعليمي ذكي</div>
+          <h1>براعم</h1>
+          <div class="tagline">دليل اختيار المدارس والأنشطة اللاصفّية وفق نمط ذكاء الطفل وميزانية الأسرة</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card span-8">
+          <h2>المشكلة 🎯</h2>
+          <ul>
+            <li>صعوبة على أولياء الأمور في <strong>اختيار مدرسة مناسبة</strong> من حيث الجودة والرسوم والموقع.</li>
+            <li>غياب أدوات بسيطة لتحديد <strong>نمط ذكاء الطفل</strong> واتجاهاته (منطقي، لغوي، فني، حركي... إلخ).</li>
+            <li>عدم وجود توصيات موثوقة لـ <strong>الأنشطة اللاصفّية</strong> المناسبة لعمر الطفل وميزانية الأسرة.</li>
+          </ul>
+        </section>
+
+        <section class="card span-4">
+          <h2>الحل المقترح ✅</h2>
+          <ul class="list-tight">
+            <li>تطبيق جوّال يرشّح <strong>مدارس مناسبة وميسورة</strong> برسوم ومناهج ومواقع.</li>
+            <li>اختبار قصير لتحديد <strong>نمط الذكاء</strong> لدى الطفل.</li>
+            <li>توصيات <strong>أنشطة</strong> (رياضة، فن، برمجة، موسيقى...) بحسب الملف الشخصي والميزانية.</li>
+            <li>لوحة متابعة <strong>للتقدّم الأكاديمي</strong> والأهداف.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="kpi">
+        <div class="b"><strong>🎓 + 🧠</strong><span class="muted">دمج تخطيط المدارس مع نمط الذكاء</span></div>
+        <div class="b"><strong>💸 واعٍ</strong><span class="muted">يراعي الميزانية والمنح المتاحة</span></div>
+        <div class="b"><strong>📍 محلي</strong><span class="muted">مصادر بيانات سعودية موثوقة</span></div>
+      </div>
+    </header>
+
+    <main class="grid" style="margin-top:20px">
+      <section class="card span-6">
+        <h2>مزايا أساسية ✨</h2>
+        <ul>
+          <li>فلترة المدارس حسب <strong>الرسوم، المنهج، الموقع، التقييمات</strong>.</li>
+          <li>توصيات أنشطة مخصّصة حسب <strong>نمط الذكاء والعمر</strong>.</li>
+          <li><strong>مقارنة</strong> بين المدارس (التكلفة السنوية، المسافة، المقاعد المتاحة).</li>
+          <li><strong>تجارب وآراء</strong> أولياء الأمور لبناء الثقة.</li>
+          <li><strong>تنبيهات</strong> مواعيد التسجيل والمنح.</li>
+        </ul>
+      </section>
+
+      <section class="card span-6">
+        <h2>حالات استخدام (Use Cases) 📌</h2>
+        <ul>
+          <li><strong>UC1 | بحث عن مدرسة:</strong> يدخُل وليّ الأمر الموقع والميزانية → يقترح التطبيق مدارس مناسبة مع خريطة ورسوم.</li>
+          <li><strong>UC2 | اختبار الذكاء:</strong> يُجري الطفل اختبارًا قصيرًا → يتكوّن ملف ذكاء (لغوي/منطقي/حركي/موسيقي...).</li>
+          <li><strong>UC3 | أنشطة بعد المدرسة:</strong> توصيات أندية ومراكز وفق النمط والميزانية والمسافة.</li>
+          <li><strong>UC4 | تتبّع التقدّم:</strong> إدخال الدرجات والإنجازات → لوحات ورسوم بيانية واقتراحات تحسين.</li>
+          <li><strong>UC5 | التخطيط المالي:</strong> تقدير التكاليف السنوية + تنبيهات للمنح والخصومات.</li>
+        </ul>
+      </section>
+
+      <section class="card span-8">
+        <h2>البيانات المطلوبة ومصادرها (KSA) 🗂️</h2>
+        <div class="two-col">
+          <ul>
+            <li><strong>قوائم المدارس والرسوم والمناهج:</strong> بوابة البيانات المفتوحة السعودية (SDAIA)، وزارة التعليم.</li>
+            <li><strong>إحصاءات التعليم الوطنية:</strong> الهيئة العامة للإحصاء (GASTAT).</li>
+            <li><strong>مؤشرات التعليم التاريخية:</strong> KAPSARC Education Indicators.</li>
+          </ul>
+          <ul>
+            <li><strong>موفّرو الأنشطة اللاصفّية:</strong> أدلة محلية، مبادرات مثل <span class="badge ok">موهبة</span> (شراكات/تكامل).</li>
+            <li><strong>قواعد بيانات تجارية مكمّلة:</strong> مزوّدون مدفوعون لقوائم المدارس والأنشطة.
+            </li>
+            <li><strong>اختبارات وأنماط الذكاء:</strong> بنوك أسئلة قياسية عربية + تطوير داخلي مع مختصّ تربوي.</li>
+          </ul>
+        </div>
+        <p class="small muted">ملاحظة: تبدأ النسخة الأولى بالبيانات المفتوحة والمُدخلة من المستخدمين، ثم تُثري لاحقًا عبر شراكات ومصادر مدفوعة.</p>
+      </section>
+
+      <section class="card span-4">
+        <h2>التقنيات ⚙️</h2>
+        <ul class="list-tight">
+          <li><strong>Front-end:</strong> Flutter أو React Native.</li>
+          <li><strong>Back-end:</strong> Node.js/Express أو Django REST.</li>
+          <li><strong>Database:</strong> PostgreSQL / Firebase.</li>
+          <li><strong>AI:</strong> توصية المدارس والأنشطة + تصنيف نمط الذكاء.</li>
+          <li><strong>خرائط:</strong> Google Maps / OpenStreetMap.</li>
+          <li><strong>استضافة:</strong> AWS / Azure / Firebase.</li>
+        </ul>
+      </section>
+
+      <section class="card span-6">
+        <h2>التميّز والأثر 📈</h2>
+        <ul>
+          <li><span class="badge ok">شخصية</span> توصيات دقيقة حسب نمط الذكاء والعمر.</li>
+          <li><span class="badge ok">اقتصادية</span> مراعاة للميزانية والمنح.</li>
+          <li><span class="badge ok">محلية</span> بيانات سعودية + مراجعات أولياء الأمور.</li>
+          <li><span class="badge ok">عملية</span> تنبيهات التسجيل والمواعيد الحرجة.</li>
+        </ul>
+      </section>
+
+      <section class="card span-6">
+        <h2>نموذج بيانات مبسّط (MVP) 🧪</h2>
+        <pre class="mono">ChildProfile { age, city, intelligence_type }
+School { name, city, curriculum, fee, rating }
+Activity { type, provider, city, fee, min_age }
+MatchScores { child_id, school_id, activity_id, score }</pre>
+        <p class="small muted">الخوارزمية الأولى: فلترة + ترتيب (Ranking) بناءً على الملاءمة والميزانية والمسافة.</p>
+      </section>
+    </main>
+
+    <div class="footer">
+      <div class="muted small">© براعم — نسخة ملخّصة للعرض. يمكن الطباعة كملف PDF.</div>
+      <div class="cta">
+        <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">🔝 إلى الأعلى</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة/حفظ PDF</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

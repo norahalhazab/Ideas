@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Graduation Posters — Soccer • Aviation • Crime Simulation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0b1d3a; --bg2:#142a57; --bg3:#1c3b6d;
+      --paper:#ffffff; --ink:#0f172a; --soft:#64748b; --line:#e5e7eb;
+      --sport:#00b894; --sport2:#00d1a0;
+      --avia:#0984e3;  --avia2:#23a6ff;
+      --legal:#6c5ce7; --legal2:#8a7cf3;
+      --shadow:0 18px 50px rgba(11,29,58,.20);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; padding:28px; color:var(--ink);
+      font-family:Inter, Almarai, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 600px at -10% -10%, #294a86 0%, transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, #1b6ac3 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2) 40%, var(--bg3));
+      min-height:100vh;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; color:#eaf2ff;
+      margin:4px auto 22px; max-width:1400px;
+    }
+    .brand{font-weight:800; letter-spacing:.3px; font-size:22px}
+    .actions{display:flex; gap:12px}
+    .btn{
+      border:1px solid rgba(255,255,255,.25); color:#eaf2ff; background:rgba(255,255,255,.10);
+      padding:10px 14px; border-radius:12px; cursor:pointer; backdrop-filter: blur(6px);
+    }
+    .btn:hover{background:rgba(255,255,255,.18)}
+
+    .wrap{
+      width:100%; max-width:1400px; margin:0 auto; display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px;
+    }
+
+    .poster{
+      background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow);
+      overflow:hidden; display:flex; flex-direction:column; min-height:720px;
+    }
+    .ph{
+      padding:18px 20px 16px; color:#fff; position:relative;
+    }
+    .ph .tag{
+      display:inline-flex; align-items:center; gap:8px; font-size:12px;
+      padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.22);
+      backdrop-filter:blur(6px);
+    }
+    .title{font-size:22px; font-weight:800; letter-spacing:.2px; margin:12px 0 2px}
+    .subtitle{font-size:14px; opacity:.9}
+    .halo{
+      position:absolute; inset:0; opacity:.16; background:radial-gradient(600px 280px at 20% 0%, #fff, transparent 60%);
+      pointer-events:none;
+    }
+
+    .pc{padding:18px 20px 20px; display:flex; gap:14px; flex-direction:column}
+    .sec{border:1px dashed var(--line); border-radius:16px; padding:12px 12px 10px}
+    .sec h4{margin:0 0 8px; font-size:14px; letter-spacing:.2px; text-transform:uppercase; color:#0f1d3a}
+    .sec ul{margin:0; padding-left:18px}
+    .sec li{margin:6px 0; color:var(--soft); line-height:1.4}
+
+    .kv{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{font-size:12px; border:1px solid var(--line); color:#334155; padding:6px 10px; border-radius:999px}
+
+    .foot{margin-top:auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); background:#fafafa}
+    .foot .mini{font-size:12px; color:#475569}
+
+    /* Header accents */
+    .sport .ph{background:linear-gradient(135deg, var(--sport), var(--sport2));}
+    .avia  .ph{background:linear-gradient(135deg, var(--avia), var(--avia2));}
+    .legal .ph{background:linear-gradient(135deg, var(--legal), var(--legal2));}
+
+    /* Responsive */
+    @media (max-width: 1200px){ .wrap{grid-template-columns:repeat(2, 1fr);} }
+    @media (max-width: 760px){ body{padding:16px} .wrap{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">AI Graduation Posters</div>
+    <div class="actions">
+      <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Poster 1: Soccer Injury Prevention -->
+    <article class="poster sport">
+      <div class="ph">
+        <span class="tag">⚽ Sports & Fitness • Coach Tool</span>
+        <h2 class="title">AI Soccer Injury Prevention</h2>
+        <div class="subtitle">Real‑time risk alerts • Smart substitutions • Faster recovery</div>
+        <div class="halo"></div>
+      </div>
+      <div class="pc">
+        <section class="sec">
+          <h4>Problem Statement</h4>
+          <ul>
+            <li>Coaches rely on intuition; soft‑tissue injuries are frequent and expensive.</li>
+            <li>Fatigue, workload spikes, and collisions are hard to quantify during matches.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Objectives</h4>
+          <ul>
+            <li>Predict injury risk for each player in real time.</li>
+            <li>Recommend substitutions and personalized recovery plans.</li>
+            <li>Maximize readiness for the next important match.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Features — AI Inside</h4>
+          <ul>
+            <li>Wearables + GPS + collisions telemetry; optional vision‑based pose tracking.</li>
+            <li>Risk model (time‑series + thresholds) → “Sub Player #7 now — hamstring risk.”</li>
+            <li>Coach dashboard: risk badges, fatigue meters, return‑to‑play ETA.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>How It Works</h4>
+          <ul>
+            <li>Ingest: live sensor streams from players during training & matches.</li>
+            <li>Model: workload & fatigue indices → injury probability per minute.</li>
+            <li>Action: alert & substitution recommendation; post‑game recovery plan.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Impact</h4>
+          <ul>
+            <li>Fewer injuries, higher availability of key players.</li>
+            <li>Data‑driven coaching decisions; competitive advantage.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Similar? Our Edge</h4>
+          <ul>
+            <li>GPS trackers exist (e.g., pro‑club wearables), but lack predictive substitution logic.</li>
+            <li>We add real‑time <b>risk forecasts</b> + <b>next‑match readiness</b> guidance.</li>
+          </ul>
+        </section>
+        <div class="kv">
+          <span class="chip">Pose Estimation</span>
+          <span class="chip">Time‑Series ML</span>
+          <span class="chip">Explainable Alerts</span>
+        </div>
+      </div>
+      <footer class="foot"><span class="mini">Track 2 • Sports & Fitness</span><span class="mini">v1.0</span></footer>
+    </article>
+
+
+
+    <!-- Poster 3: LegalTech Crime Simulation -->
+    <article class="poster legal">
+      <div class="ph">
+        <span class="tag">⚖️ LegalTech • Forensics Assistant</span>
+        <h2 class="title">AI Crime Scene Reconstruction</h2>
+        <div class="subtitle">Multi‑modal evidence → 3D timeline → replay for detectives</div>
+        <div class="halo"></div>
+      </div>
+      <div class="pc">
+        <section class="sec">
+          <h4>Problem Statement</h4>
+          <ul>
+            <li>Evidence is fragmented across CCTV, testimonies, and scene photos.</li>
+            <li>Manual reconstruction is slow and prone to bias & errors.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Objectives</h4>
+          <ul>
+            <li>Auto‑build a synchronized timeline of events.</li>
+            <li>Render an interactive 3D replay for hypothesis testing.</li>
+            <li>Provide auditable, explainable outputs for court use.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Features — AI Inside</h4>
+          <ul>
+            <li>Computer Vision: tracking persons & objects across cameras.</li>
+            <li>NLP: convert witness statements into time‑stamped facts.</li>
+            <li>Multi‑modal fusion → scene graph → generative 3D simulation.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>How It Works</h4>
+          <ul>
+            <li>Ingest videos, images, transcripts; align via timestamps & landmarks.</li>
+            <li>Build a dynamic scene graph of locations, actors, and actions.</li>
+            <li>Generate a replay; detectives adjust variables to test scenarios.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Impact</h4>
+          <ul>
+            <li>Faster case resolution; fewer wrongful convictions.</li>
+            <li>Powerful training tool for investigators & prosecutors.</li>
+          </ul>
+        </section>
+        <section class="sec">
+          <h4>Similar? Our Edge</h4>
+          <ul>
+            <li>Forensic video tools exist, but isolated per modality.</li>
+            <li><b>Unique:</b> unified multi‑modal reconstruction with <b>interactive 3D simulation</b>.</li>
+          </ul>
+        </section>
+        <div class="kv">
+          <span class="chip">CV Tracking</span>
+          <span class="chip">NLP Timelines</span>
+          <span class="chip">3D Simulation</span>
+          <span class="chip">Explainability</span>
+        </div>
+      </div>
+      <footer class="foot"><span class="mini">Track 8 • LegalTech & Law</span><span class="mini">v1.0</span></footer>
+    </article>
+
+  </main>
+</body>
+</html>
